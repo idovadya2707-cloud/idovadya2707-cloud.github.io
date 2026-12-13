@@ -49,77 +49,72 @@
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
   .bleed{width:100vw;margin-inline-start:calc(50% - 50vw);margin-inline-end:calc(50% - 50vw);}
 
-  /* hero banner */
-  .hero-banner{position:relative;}
-  .hero-banner-media{
-    position:relative;
+  /* hero top */
+  .hero-top{padding:150px 0 0;text-align:center;}
+  .hero-top-portrait{
+    width:160px;
+    aspect-ratio:1/1;
+    border-radius:50%;
     overflow:hidden;
-    aspect-ratio:2.15/1;
+    background:var(--line);
+    margin:0 auto 28px;
   }
-  .hero-banner-media img{
+  .hero-top-portrait img{
     width:100%;height:100%;object-fit:cover;object-position:center 20%;
   }
-  .hero-banner-media::after{
-    content:"";
-    position:absolute;inset:0;
-    background:
-      linear-gradient(90deg, rgba(10,10,11,0) 28%, rgba(10,10,11,0.6) 62%, rgba(10,10,11,0.88) 100%),
-      linear-gradient(0deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 40%),
-      linear-gradient(to bottom, rgba(10,10,11,0) 82%, var(--bg) 100%);
-    pointer-events:none;
-  }
-  .hero-content{
-    position:absolute;inset:0;
-    display:flex;align-items:center;justify-content:flex-end;
-    padding:0 min(7vw,72px);
-  }
-  .hero-content-inner{
-    position:relative;
-    max-width:520px;text-align:right;transform:translateY(42px);
-  }
-  .hero-content h1{
-    font-size:clamp(54px,8.5vw,96px);
+  .hero-top h1{
+    font-size:clamp(36px,5vw,56px);
     font-weight:800;
     letter-spacing:-0.01em;
-    line-height:1.05;
-    margin:0 0 18px;
-    direction:ltr;
-    white-space:nowrap;
-    text-shadow:0 2px 24px rgba(0,0,0,0.5);
+    line-height:1.1;
+    margin:0 0 20px;
   }
-  .hero-content .tagline{
-    position:relative;
+  .hero-top-intro{
     color:var(--ink-dim);
-    font-size:22px;
-    line-height:1.7;
-    margin:0 0 24px;
-    text-shadow:0 1px 16px rgba(0,0,0,0.6);
+    font-size:18px;
+    line-height:1.75;
+    margin:0 auto;
+    max-width:620px;
   }
-  .hero-subtitle{display:none;}
-  .hero-content .tagline::before{
-    content:"";
-    position:absolute;
-    inset:-16px -28px;
-    background:rgba(10,10,11,0.28);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-    mask-image:radial-gradient(ellipse 75% 80% at center, #000 35%, transparent 95%);
-    -webkit-mask-image:radial-gradient(ellipse 75% 80% at center, #000 35%, transparent 95%);
-    z-index:-1;
-    pointer-events:none;
+  .hero-top-links{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    margin-top:28px;
   }
-  .hero-actions{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;}
-  .cta-primary{
+  .hero-link{
     font-size:16px;
     font-weight:700;
     border-bottom:2px solid var(--accent);
     padding-bottom:3px;
   }
-  .cta-secondary{
-    font-size:14.5px;
-    color:var(--ink-dim);
-    border-bottom:1px solid var(--line);
-    padding-bottom:3px;
+  /* sliding gallery strip */
+  .gallery-strip{
+    direction:ltr;
+    overflow:hidden;
+    margin-top:48px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .gallery-track{
+    display:flex;
+    direction:ltr;
+    width:max-content;
+    gap:20px;
+    padding:0 20px;
+    animation:gallery-scroll 36s linear infinite;
+  }
+  .gallery-strip:hover .gallery-track{animation-play-state:paused;}
+  .gallery-track img{
+    flex:none;
+    width:360px;
+    aspect-ratio:3/2;
+    object-fit:cover;
+    border-radius:14px;
+  }
+  @keyframes gallery-scroll{
+    from{transform:translateX(-50%);}
+    to{transform:translateX(0);}
   }
 
   /* stats strip */
@@ -150,47 +145,6 @@
     margin:16px 0 0;
   }
 
-  /* story section ("מהרעיון לביצוע") */
-  .story-section{padding:72px 0 64px;}
-  .story-label{
-    text-align:center;
-    text-transform:none;
-    font-size:clamp(22px,3vw,28px);
-    font-weight:800;
-    letter-spacing:normal;
-    color:var(--ink);
-    margin:0 0 48px;
-  }
-  .story-station{
-    display:flex;
-    align-items:center;
-    gap:56px;
-    padding:48px 0;
-    border-top:1px solid var(--line);
-  }
-  .story-station:first-of-type{border-top:none;padding-top:0;}
-  .story-station.reverse{flex-direction:row-reverse;}
-  .story-media{flex:0 0 40%;}
-  .story-media img{width:100%;aspect-ratio:4/3;object-fit:cover;}
-  /* photo collage (real project material) */
-  .story-collage{position:relative;width:100%;aspect-ratio:1/1.02;}
-  .story-collage .photo{
-    position:absolute;
-    border-radius:10px;
-    border:5px solid var(--bg);
-    box-shadow:0 16px 34px rgba(0,0,0,0.5);
-    object-fit:cover;
-    background:var(--bg);
-  }
-  .story-collage-3 .photo-1{width:58%;aspect-ratio:9/16;top:0;right:0;transform:rotate(-4deg);z-index:2;}
-  .story-collage-3 .photo-2{width:48%;aspect-ratio:4/3;bottom:0;left:0;transform:rotate(5deg);z-index:3;}
-  .story-collage-3 .photo-3{width:34%;aspect-ratio:3/4;top:30%;left:28%;transform:rotate(-9deg);z-index:1;}
-  /* army collage: move the 3rd photo into the open top-left corner so it never gets fully hidden behind the other two */
-  .story-collage-army .photo-3{width:38%;aspect-ratio:3/4;top:0;left:2%;transform:rotate(-7deg);z-index:1;}
-  .photo.obj-top{object-position:top;}
-  .photo.obj-right{object-position:85% center;}
-  .story-collage-2 .photo-1{width:66%;aspect-ratio:3/4;top:0;left:0;transform:rotate(-3deg);z-index:1;}
-  .story-collage-2 .photo-2{width:54%;aspect-ratio:4/3;bottom:0;right:0;transform:rotate(5deg);z-index:2;}
   .story-graphic{
     width:100%;
     aspect-ratio:4/3;
@@ -206,27 +160,6 @@
   }
   .story-graphic-name{font-size:22px;font-weight:800;color:var(--ink);}
   .story-graphic-stat{font-size:15px;color:var(--accent);font-weight:600;}
-  .story-content{flex:1;min-width:0;}
-  .story-period{
-    font-size:13px;
-    letter-spacing:.04em;
-    color:var(--ink-dim);
-    margin:0 0 10px;
-    direction:ltr;
-    text-align:right;
-  }
-  .story-content h3{
-    font-size:clamp(24px,3vw,32px);
-    font-weight:800;
-    margin:0 0 16px;
-  }
-  .story-content p{
-    margin:0 0 12px;
-    color:var(--ink);
-    font-size:15.5px;
-    line-height:1.75;
-  }
-  .story-content p:last-child{margin-bottom:0;}
   .story-flag{
     display:inline-block;
     font-size:11.5px;
@@ -237,102 +170,6 @@
     margin-inline-start:8px;
     vertical-align:middle;
   }
-  /* personal note section */
-  .personal-note{
-    max-width:720px;
-    margin:0 auto;
-    padding:64px 0 72px;
-    border-top:1px solid var(--line);
-    text-align:center;
-  }
-  .personal-note h3{
-    font-size:clamp(22px,3vw,28px);
-    font-weight:800;
-    margin:0 0 16px;
-  }
-  .personal-note p{
-    font-size:15.5px;
-    line-height:1.75;
-    color:var(--ink);
-    margin:0;
-  }
-  .now-section{
-    background:var(--ink);
-    color:var(--bg);
-    padding:80px 0;
-  }
-  .now-inner{
-    max-width:720px;
-    margin:0 auto;
-    padding:0 24px;
-    text-align:center;
-  }
-  .now-section h3{
-    font-size:clamp(26px,3.5vw,34px);
-    font-weight:800;
-    margin:0 0 16px;
-  }
-  .now-section p{
-    font-size:18px;
-    line-height:1.75;
-    margin:0;
-  }
-  .now-section .cta-primary{display:inline-block;margin-top:24px;cursor:pointer;background:none;border:none;font-family:inherit;}
-
-  /* talk modal (glassmorphic) */
-  .modal-overlay{
-    position:fixed;
-    inset:0;
-    z-index:200;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-    background:rgba(10,10,11,0.55);
-    opacity:0;
-    visibility:hidden;
-    transition:opacity .25s ease;
-  }
-  .modal-overlay.is-open{opacity:1;visibility:visible;}
-  .modal-box{
-    width:min(92vw,420px);
-    background:rgba(242,241,236,0.1);
-    backdrop-filter:blur(26px);
-    -webkit-backdrop-filter:blur(26px);
-    border:1px solid rgba(242,241,236,0.18);
-    border-radius:18px;
-    padding:40px 32px;
-    text-align:center;
-    position:relative;
-    box-shadow:0 24px 60px rgba(0,0,0,0.5);
-  }
-  .modal-close{
-    position:absolute;
-    top:12px;
-    inset-inline-end:14px;
-    background:none;
-    border:none;
-    color:var(--ink);
-    font-size:24px;
-    line-height:1;
-    cursor:pointer;
-    padding:4px 8px;
-  }
-  .modal-box h3{font-size:21px;font-weight:800;margin:0 0 10px;color:var(--ink);}
-  .modal-box p{font-size:14.5px;color:var(--ink-dim);margin:0 0 24px;}
-  .whatsapp-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:#25D366;
-    color:#06130d;
-    font-weight:700;
-    font-size:15px;
-    padding:12px 24px;
-    border-radius:999px;
-  }
-  .whatsapp-btn.is-placeholder{opacity:.45;pointer-events:none;}
-
   /* contact bar */
   .contact-bar{
     border-top:1px solid var(--line);
@@ -370,35 +207,11 @@
   .legal-bar a{color:var(--ink-dim);text-decoration:underline;text-underline-offset:3px;}
 
   @media (max-width:900px){
-    .hero-banner-media{aspect-ratio:2/1;margin-top:60px;}
-    .hero-banner-media img{object-position:center 12%;}
-    .hero-banner-media::after{
-      background:linear-gradient(to bottom, rgba(10,10,11,0) 55%, var(--bg) 92%);
-    }
-    .hero-content{position:static;padding:24px 24px 0;justify-content:center;}
-    .hero-content-inner{max-width:100%;text-align:center;transform:none;}
-    .hero-subtitle{
-      display:block;
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:.1em;
-      color:var(--accent);
-      margin:10px 0 18px;
-    }
-    .hero-content .tagline{font-size:16.5px;line-height:1.6;}
-    .hero-content .tagline::before{inset:-10px -14px;}
-    .hero-actions{justify-content:center;}
-    .story-label{
-      text-align:center;
-      text-transform:none;
-      font-size:22px;
-      font-weight:800;
-      letter-spacing:normal;
-      color:var(--ink);
-      margin:0 0 32px;
-      padding-top:36px;
-      border-top:1px solid var(--line);
-    }
+    .hero-top{padding:120px 0 0;}
+    .hero-top h1{font-size:clamp(30px,8vw,40px);}
+    .hero-top-intro{font-size:16.5px;line-height:1.6;max-width:100%;padding:0 18px;}
+    .hero-top-portrait{width:130px;}
+    .gallery-track img{width:260px;}
   }
 
   @media (max-width:760px){
@@ -406,20 +219,8 @@
 
     .stats-strip{gap:32px;padding:32px 0 20px;}
     .stat-num{font-size:28px;}
-    .story-section{padding:48px 0;}
-    .story-label{margin-bottom:32px;}
-    .story-station,.story-station.reverse{flex-direction:column;gap:24px;padding:32px 0;}
-    .story-content{order:1;}
-    .story-media{order:2;flex:none;width:100%;}
-    .story-collage{aspect-ratio:1/1.12;max-width:360px;margin:0 auto;}
-    .story-content h3{font-size:19px;white-space:nowrap;}
-    html[lang="en"] .story-content h3{white-space:normal;}
-
-    .personal-note{padding:40px 0 48px;}
 
     .contact-bar-inner{gap:28px;flex-direction:column;}
-    .now-section{padding:56px 0;}
-    .now-inner{padding:0 18px;}
     .legal-bar{justify-content:center;text-align:center;}
   }
 
@@ -490,120 +291,36 @@
     </div>
   </nav>
 
-  <header class="hero-banner bleed">
-    <div class="hero-banner-media">
-      <img src="assets/hero-banner.jpg" alt="עידו עובדיה מדבר בפני קהל">
+  <header class="hero-top">
+    <div class="wrap">
+      <div class="hero-top-portrait">
+        <img src="assets/profile-photo.jpg" alt="עידו עובדיה">
+      </div>
+      <h1 data-he="עידו עובדיה" data-en="Ido Ovadia">עידו עובדיה</h1>
+      <p class="hero-top-intro" data-he="אני עידו עובדיה, יזם שאוהב לקחת רעיון ולהפוך אותו למשהו שאנשים יכולים להשתמש בו. בשנים האחרונות בניתי צוותים, דיברתי עם לקוחות והובלתי שני מיזמים משלב הרעיון ועד לפיילוט. באחד מהם, שיחה עם חייל בודד הפכה למיזם חברתי שהמשיך לפעול במסגרת עמותה. היום אני מחפש אנשים טובים לבנות איתם: לעבוד לצד מייסד, להוביל מוצר או פרויקט בחברת טכנולוגיה, או להכיר שותף למיזם חדש." data-en="I'm Ido Ovadia, a founder who loves taking an idea and turning it into something people can actually use. In recent years I've built teams, talked with customers, and led two ventures from idea to pilot. In one of them, a conversation with a lone soldier became a social venture that went on to operate under a non-profit. Today I'm looking for good people to build with: working alongside a founder, leading product or a project at a tech company, or meeting a partner for a new venture.">אני עידו עובדיה, יזם שאוהב לקחת רעיון ולהפוך אותו למשהו שאנשים יכולים להשתמש בו. בשנים האחרונות בניתי צוותים, דיברתי עם לקוחות והובלתי שני מיזמים משלב הרעיון ועד לפיילוט. באחד מהם, שיחה עם חייל בודד הפכה למיזם חברתי שהמשיך לפעול במסגרת עמותה. היום אני מחפש אנשים טובים לבנות איתם: לעבוד לצד מייסד, להוביל מוצר או פרויקט בחברת טכנולוגיה, או להכיר שותף למיזם חדש.</p>
+      <div class="hero-top-links">
+        <a class="hero-link" href="#contact" data-he="יצירת קשר" data-en="Contact">יצירת קשר</a>
+        <a class="hero-link" href="https://www.linkedin.com/in/ido-ovadya-923ab0380/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <div class="hero-content">
-      <div class="hero-content-inner">
-        <h1 data-he="Ido Ovadia" data-en="Ido Ovadia">Ido Ovadia</h1>
-        <p class="hero-subtitle" data-he="יזם · מנהל · יועץ" data-en="Founder · Manager · Consultant">יזם · מנהל · יועץ</p>
-        <p class="tagline" data-he="בשלוש השנים האחרונות יזמתי והובלתי שני מיזמים, בהם מיזם AI בתחום ה־Mental Wellness. לאורך הדרך גיבשתי צוותים ויועצים, בחנתי צרכים מול קהלי יעד והובלתי את פיתוח המוצרים, כולל ביצוע פיילוטים. אני אוהב לחבר אנשים סביב חזון גדול ולהוביל את העבודה המשותפת שהופכת אותו למציאות." data-en="Over the past three years, I've founded and led two ventures, including an AI venture in mental wellness. Along the way I built teams and advisors, tested needs against target audiences, and led product development, including running pilots. I love connecting people around a big vision and leading the shared work that turns it into reality.">
-          בשלוש השנים האחרונות יזמתי והובלתי שני מיזמים, בהם מיזם AI בתחום ה־Mental Wellness.
-          לאורך הדרך גיבשתי צוותים ויועצים, בחנתי צרכים מול קהלי יעד והובלתי את פיתוח המוצרים, כולל ביצוע פיילוטים.
-          אני אוהב לחבר אנשים סביב חזון גדול ולהוביל את העבודה המשותפת שהופכת אותו למציאות.
-        </p>
+
+    <div class="gallery-strip">
+      <div class="gallery-track">
+        <img src="assets/action-crowd.jpg" alt="עידו עובדיה מרצה מול קהל על גג">
+        <img src="assets/action-table.jpg" alt="עידו עובדיה בישיבת צוות סביב שולחן">
+        <img src="assets/action-kitchen.jpg" alt="עידו עובדיה משוחח עם קולגות">
+        <img src="assets/action-interview.jpg" alt="עידו עובדיה בראיון ב-The Platform תל אביב">
+        <img src="assets/action-onelife.jpg" alt="עידו עובדיה מרצה ב-OneLife">
+        <img src="assets/action-coachme.jpg" alt="עידו עובדיה מדבר בפני קהל עם חולצת COACH ME">
+        <img src="assets/action-crowd.jpg" alt="" aria-hidden="true">
+        <img src="assets/action-table.jpg" alt="" aria-hidden="true">
+        <img src="assets/action-kitchen.jpg" alt="" aria-hidden="true">
+        <img src="assets/action-interview.jpg" alt="" aria-hidden="true">
+        <img src="assets/action-onelife.jpg" alt="" aria-hidden="true">
+        <img src="assets/action-coachme.jpg" alt="" aria-hidden="true">
       </div>
     </div>
   </header>
-
-  <div class="wrap">
-
-    <main>
-
-      <section class="story-section" id="story">
-        <p class="story-label" data-he="עסקים ומוצרים קודמים" data-en="Past businesses &amp; products">עסקים ומוצרים קודמים</p>
-
-        <article class="story-station">
-          <div class="story-media">
-            <div class="story-collage story-collage-2">
-              <img class="photo photo-1" src="assets/coachmind-presenting.jpg" alt="עידו עובדיה מציג נתונים מתוך CoachMind בפני צוות">
-              <img class="photo photo-2 obj-top" src="assets/coachmind-onepager.jpg" alt="One pager של CoachMind">
-            </div>
-          </div>
-          <div class="story-content">
-            <p class="story-period" data-he="2025 - 2026" data-en="2025 - 2026">2025 - 2026</p>
-            <h3 data-he="CoachMind | כשאימון מנטלי פגש AI" data-en="CoachMind | When Mental Coaching Met AI">CoachMind | כשאימון מנטלי פגש AI</h3>
-            <p data-he="ב־CoachMind חיברתי בין שני עולמות שמעסיקים אותי: אימון מנטלי וטכנולוגיה. גייסתי CTO, שני מאמנים בכירים ושלושה יועצים, וניהלתי את העבודה על המוצר. לאורך הדרך קיימתי יותר מ־100 פגישות עם קהל היעד, ביצעתי שלושה סבבי ולידציה והובלתי פיילוט עם עשרה משתמשים." data-en="At CoachMind, I connected two worlds that drive me: mental coaching and technology. I recruited a CTO, two senior coaches, and three advisors, and managed the work on the product. Along the way I held more than 100 meetings with the target audience, ran three validation rounds, and led a pilot with ten users.">ב־CoachMind חיברתי בין שני עולמות שמעסיקים אותי: אימון מנטלי וטכנולוגיה. גייסתי CTO, שני מאמנים בכירים ושלושה יועצים, וניהלתי את העבודה על המוצר. לאורך הדרך קיימתי יותר מ־100 פגישות עם קהל היעד, ביצעתי שלושה סבבי ולידציה והובלתי פיילוט עם עשרה משתמשים.</p>
-            <p data-he="הבדיקות הראו לי שהמוצר נשאר בגדר Nice to Have ולא פתר בעיה משמעותית מספיק. בחרתי לסגור את המיזם, ולקחתי ממנו הבנה עמוקה יותר של איך לבצע ולידציה אמיתית, ודרכה לזהות את הבעיה של קהל היעד." data-en="The tests showed me the product remained a nice-to-have and didn't solve a significant enough problem. I chose to shut the venture down, and took from it a deeper understanding of how to run real validation, and through it, how to identify the target audience's real problem.">הבדיקות הראו לי שהמוצר נשאר בגדר Nice to Have ולא פתר בעיה משמעותית מספיק. בחרתי לסגור את המיזם, ולקחתי ממנו הבנה עמוקה יותר של איך לבצע ולידציה אמיתית, ודרכה לזהות את הבעיה של קהל היעד.</p>
-          </div>
-        </article>
-
-        <article class="story-station reverse">
-          <div class="story-media">
-            <div class="story-collage story-collage-3">
-              <img class="photo photo-1" src="assets/soldiers-app-home.jpg" alt="מסך הבית של אפליקציית חיילים ביחד">
-              <img class="photo photo-2 obj-top" src="assets/soldiers-app-support.jpg" alt="מסך מרכז הסיוע באפליקציית חיילים ביחד, עם רשימת עמותות המסייעות לחיילים בודדים">
-              <img class="photo photo-3" src="assets/soldiers-app-groups.jpg" alt="מסך קבוצות עירוניות באפליקציית חיילים ביחד">
-            </div>
-          </div>
-          <div class="story-content">
-            <p class="story-period" data-he="2024 - 2026" data-en="2024 - 2026">2024 - 2026</p>
-            <h3 data-he="חיילים ביחד | משיחה עם חייל למיזם חברתי" data-en="Soldiers Together | From a Conversation with a Soldier to a Social Venture">חיילים ביחד | משיחה עם חייל למיזם חברתי</h3>
-            <p data-he="כשהייתי מפקד צוות, חייל בודד שלי סיפר לי על הבדידות שהוא חווה מחוץ לבסיס. התחלנו לחשוב יחד על פתרון ובדקנו את הצורך מול כ־200 חיילים בודדים. מתוך זה הקמתי את ״חיילים ביחד״, מיזם ללא מטרות רווח לחיבור בין חיילים בודדים בקרבת מקום. גיבשתי צוות והובלנו פיילוט עם יותר מ־70 חיילים. כדי להרחיב את הפעילות חיפשתי משאבים ושותפים, ובהמשך העברתי אותה לעמותת מצמיחים." data-en="When I was a team commander, one of my lone soldiers told me about the loneliness he felt outside the base. We started thinking about a solution together and tested the need with about 200 lone soldiers. From that, I founded 'Soldiers Together,' a non-profit venture connecting lone soldiers near one another. I built a team and we ran a pilot with more than 70 soldiers. To scale the activity I looked for resources and partners, and later transferred it to the Matzmichim non-profit.">כשהייתי מפקד צוות, חייל בודד שלי סיפר לי על הבדידות שהוא חווה מחוץ לבסיס. התחלנו לחשוב יחד על פתרון ובדקנו את הצורך מול כ־200 חיילים בודדים. מתוך זה הקמתי את ״חיילים ביחד״, מיזם ללא מטרות רווח לחיבור בין חיילים בודדים בקרבת מקום. גיבשתי צוות והובלנו פיילוט עם יותר מ־70 חיילים. כדי להרחיב את הפעילות חיפשתי משאבים ושותפים, ובהמשך העברתי אותה לעמותת מצמיחים.</p>
-          </div>
-        </article>
-
-        <article class="story-station">
-          <div class="story-media">
-            <div class="story-collage story-collage-2">
-              <img class="photo photo-1" src="assets/mental-coaching-talk.jpg" alt="עידו עובדיה מרצה בפני קהל בערב">
-              <img class="photo photo-2" src="assets/mental-coaching-session.jpg" alt="עידו עובדיה בסדנת אימון מנטלי">
-            </div>
-          </div>
-          <div class="story-content">
-            <p class="story-period" data-he="2024 - 2025" data-en="2024 - 2025">2024 - 2025</p>
-            <h3 data-he="אימון מנטלי | להבין אנשים ולייצר שינוי" data-en="Mental Coaching | Understanding People to Create Change">אימון מנטלי | להבין אנשים ולייצר שינוי</h3>
-            <p data-he="כמאמן מנטלי מוסמך ו־NLP Practitioner בהסמכה בינלאומית, הקמתי עסק שבו ליוויתי עשרות לקוחות בתהליכים אישיים ובסדנאות. העבודה הזו לימדה אותי להקשיב, לראות את האדם שמולי ולהבין את הצרכים שלו. לצד הליווי ניהלתי את העסק והגעתי למחזור חודשי יציב של מעל 30 אלף ש״ח." data-en="As a certified mental coach and internationally certified NLP Practitioner, I built a business in which I guided dozens of clients through personal processes and workshops. That work taught me to listen, to truly see the person in front of me, and to understand their needs. Alongside the coaching, I ran the business and reached a stable monthly revenue of over NIS 30,000.">כמאמן מנטלי מוסמך ו־NLP Practitioner בהסמכה בינלאומית, הקמתי עסק שבו ליוויתי עשרות לקוחות בתהליכים אישיים ובסדנאות. העבודה הזו לימדה אותי להקשיב, לראות את האדם שמולי ולהבין את הצרכים שלו. לצד הליווי ניהלתי את העסק והגעתי למחזור חודשי יציב של מעל 30 אלף ש״ח.</p>
-          </div>
-        </article>
-
-        <article class="story-station reverse">
-          <div class="story-media">
-            <div class="story-collage story-collage-3 story-collage-army">
-              <img class="photo photo-1 obj-right" src="assets/gallery-6.jpg" alt="עידו עובדיה בשירות הצבאי, עם קסדה וציוד קרבי בשטח">
-              <img class="photo photo-2" src="assets/army-unit-flags.jpg" alt="עידו עובדיה עם צוות הלוחמים, תמונה קבוצתית בשטח">
-              <img class="photo photo-3" src="assets/army-briefing.jpg" alt="עידו עובדיה מתדרך את הצוות בשטח">
-            </div>
-          </div>
-          <div class="story-content">
-            <p class="story-period" data-he="2019 - 2024" data-en="2019 - 2024">2019 - 2024</p>
-            <h3 data-he="שירות צבאי | החלק שבנה אותי" data-en="Military Service | The Part That Built Me">שירות צבאי | החלק שבנה אותי</h3>
-            <p data-he="שירתי כמעט חמש שנים בצבא, רובן בתפקידי פיקוד. התחלתי בהכשרה ובהדרכה של טירונים כמפקד וכסמל, ואחר כך השתתפתי בהקמת יחידה מסווגת באיו״ש, שבה פיקדתי במשך שנתיים על צוות של 25 לוחמים." data-en="I served nearly five years in the military, most of them in command roles. I started by training new recruits as a commander and sergeant, then helped establish a classified unit in the West Bank, where I commanded a team of 25 fighters for two years.">שירתי כמעט חמש שנים בצבא, רובן בתפקידי פיקוד. התחלתי בהכשרה ובהדרכה של טירונים כמפקד וכסמל, ואחר כך השתתפתי בהקמת יחידה מסווגת באיו״ש, שבה פיקדתי במשך שנתיים על צוות של 25 לוחמים.</p>
-            <p data-he="במהלך השירות סיימתי קורס פיקודי כמצטיין קורס וקיבלתי יותר משש תעודות הצטיינות." data-en="During my service I graduated as an outstanding cadet from a command course and received more than six commendations.">במהלך השירות סיימתי קורס פיקודי כמצטיין קורס וקיבלתי יותר משש תעודות הצטיינות.</p>
-          </div>
-        </article>
-
-      </section>
-
-      <section class="personal-note">
-        <h3 data-he="בנימה אישית | הלמידה שמלווה אותי" data-en="A Personal Note | The Learning That Stays With Me">בנימה אישית | הלמידה שמלווה אותי</h3>
-        <p data-he="בנוסף להכשרות המקצועיות שלי, השתתפתי בסדנאות להתפתחות אישית בארץ ובעולם, העמקתי בסדנאות על סגנונות תקשורת ועברתי קורס עמידה מול קהל. לצד אלה קראתי עשרות ספרים בתחומי העסקים וההתפתחות האישית. כל אלה עזרו לי להכיר את עצמי טוב יותר ולהיות אדם וחבר טוב יותר, וגם עובד, מנהל ויזם טוב יותר." data-en="Beyond my professional training, I've taken part in personal-development workshops in Israel and abroad, gone deep into workshops on communication styles, and completed a public-speaking course. Alongside that, I've read dozens of books on business and personal growth. All of it has helped me know myself better and become a better person and friend — and a better employee, manager, and entrepreneur.">בנוסף להכשרות המקצועיות שלי, השתתפתי בסדנאות להתפתחות אישית בארץ ובעולם, העמקתי בסדנאות על סגנונות תקשורת ועברתי קורס עמידה מול קהל. לצד אלה קראתי עשרות ספרים בתחומי העסקים וההתפתחות האישית. כל אלה עזרו לי להכיר את עצמי טוב יותר ולהיות אדם וחבר טוב יותר, וגם עובד, מנהל ויזם טוב יותר.</p>
-      </section>
-
-      <section class="now-section bleed">
-        <div class="now-inner">
-          <h3 data-he="היום" data-en="Today">היום</h3>
-          <p data-he="אני בוחן מספר רעיונות ומיזמים חדשים, ופתוח להכיר אנשים וחברות מעולמות התוכנה והמוצר. אני פתוח להזדמנויות עסקיות, לשותפויות ולאפשרויות להשתלב בחברה שבה אוכל לתרום מהניסיון שלי בהובלת אנשים, בדיקת צרכים והוצאה לפועל." data-en="I'm exploring several new ideas and ventures, and open to meeting people and companies from the software and product world. I'm open to business opportunities, partnerships, and the chance to join a company where I can contribute my experience in leading people, validating needs, and execution.">אני בוחן מספר רעיונות ומיזמים חדשים, ופתוח להכיר אנשים וחברות מעולמות התוכנה והמוצר. אני פתוח להזדמנויות עסקיות, לשותפויות ולאפשרויות להשתלב בחברה שבה אוכל לתרום מהניסיון שלי בהובלת אנשים, בדיקת צרכים והוצאה לפועל.</p>
-          <button type="button" class="cta-primary" id="talk-btn" data-he="בואו נדבר" data-en="Let's talk">בואו נדבר</button>
-        </div>
-      </section>
-
-    </main>
-
-  </div>
-
-  <div class="modal-overlay" id="talk-modal" aria-hidden="true">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="talk-modal-close" aria-label="סגור">&times;</button>
-      <h3 data-he="דברו איתי בוואטסאפ" data-en="Message me on WhatsApp">דברו איתי בוואטסאפ</h3>
-      <p data-he="הדרך הכי מהירה ליצור קשר." data-en="The fastest way to reach me.">הדרך הכי מהירה ליצור קשר.</p>
-      <a class="whatsapp-btn" id="whatsapp-link" href="https://wa.me/972506380503" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.45 1.33 4.95L2 22l5.2-1.36a9.95 9.95 0 0 0 4.84 1.23h.01c5.52 0 10-4.48 10-10s-4.49-9.87-10.01-9.87zm0 18.17h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.09.81.82-3-.19-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.21-8.22 2.19 0 4.25.86 5.8 2.41a8.14 8.14 0 0 1 2.4 5.81c0 4.53-3.68 8.19-8.21 8.19zm4.5-6.14c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.47-.28z"></path></svg>
-        <span data-he="פתיחת וואטסאפ" data-en="Open WhatsApp">פתיחת וואטסאפ</span>
-      </a>
-    </div>
-  </div>
 
   <footer class="contact-bar" id="contact">
     <p class="contact-bar-caption" data-he="הישארו מעודכנים והתחברו אליי ברשתות" data-en="Stay updated and connect with me on social media">הישארו מעודכנים והתחברו אליי ברשתות</p>
@@ -634,13 +351,11 @@
     var btn=document.getElementById('lang-toggle');
     var current='he';
     function apply(lang){
-      var isMobile = window.innerWidth <= 900;
       document.querySelectorAll('[data-he]').forEach(function(el){
         el.textContent = lang==='en' ? el.getAttribute('data-en') : el.getAttribute('data-he');
         el.style.direction = lang==='en' ? 'ltr' : '';
         if(lang==='en'){
-          if(el.closest('.contact-bar-caption')){ el.style.textAlign = ''; }
-          else if(el.closest('.hero-content-inner')){ el.style.textAlign = isMobile ? '' : 'left'; }
+          if(el.closest('.contact-bar-caption') || el.closest('.hero-top')){ el.style.textAlign = ''; }
           else { el.style.textAlign = 'left'; }
         } else {
           el.style.textAlign = '';
@@ -651,18 +366,6 @@
       current=lang;
     }
     btn.addEventListener('click', function(){ apply(current==='he'?'en':'he'); });
-  })();
-  (function(){
-    var openBtn=document.getElementById('talk-btn');
-    var overlay=document.getElementById('talk-modal');
-    var closeBtn=document.getElementById('talk-modal-close');
-    if(!openBtn || !overlay) return;
-    function open(){ overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden','false'); }
-    function close(){ overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden','true'); }
-    openBtn.addEventListener('click', open);
-    closeBtn.addEventListener('click', close);
-    overlay.addEventListener('click', function(e){ if(e.target===overlay){ close(); } });
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ close(); } });
   })();
   </script>
 
